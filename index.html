@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DogDex | TheDogAPI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🐶</div>
+        <div class="brand-text">
+          <div class="brand-title">DogDex</div>
+          <div class="brand-sub">Explorador de razas (TheDogAPI)</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnRandom" class="btn btn-ghost" type="button">Random dog</button>
+        <button id="btnHome" class="btn btn-primary" type="button">Inicio</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="vistaListado">
+      <div class="hero">
+        <h1>Explora razas y mira sus detalles</h1>
+      </div>
+
+      <div class="controls">
+        <input id="inputBuscar" class="input" type="search" placeholder="Buscar raza (ej. Husky, Pug...)" autocomplete="off" />
+        <select id="selectGrupo" class="input">
+          <option value="">Todos los grupos</option>
+        </select>
+      </div>
+
+      <div class="meta">
+        <span id="textoResultados" class="muted"></span>
+        <span id="textoEstado" class="muted"></span>
+      </div>
+
+      <div id="contenedorRazas" class="grid"></div>
+    </section>
+
+    <section id="vistaDetalle" class="hidden">
+      <div class="detail-top">
+        <button id="btnVolver" class="btn btn-ghost" type="button">← Volver</button>
+        <div id="tituloDetalle" class="detail-title"></div>
+      </div>
+
+      <div class="detail-layout">
+        <div class="panel">
+          <h2>Información</h2>
+          <div id="infoDetalle" class="kv"></div>
+        </div>
+
+        <div class="panel">
+          <div class="images-head">
+            <h2>Imágenes</h2>
+            <button id="btnRecargarImgs" class="btn btn-ghost" type="button">Recargar</button>
+          </div>
+          <div id="contenedorImgs" class="images-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal" class="modal hidden">
+      <div id="modalBackdrop" class="modal-backdrop"></div>
+
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h2>Random dog 🐾</h2>
+          <button id="btnCerrarModal" class="btn btn-ghost" type="button">Cerrar</button>
+        </div>
+        <p class="muted">Imágenes aleatorias desde TheDogAPI.</p>
+        <div id="contenedorRandom" class="images-grid"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span class="muted">Hecho con TheDogAPI • Vanilla JS • GitHub Pages</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
